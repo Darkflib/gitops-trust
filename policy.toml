@@ -4,7 +4,7 @@
 # Every change bumps the version, and is tagged once merged.
 
 [release]
-version = 5
+version = 7
 
 # Which images may run, and how each is verified. Longest matching prefix wins.
 # Every Image= in a unit must be pinned by digest (tag@sha256:… or repo@sha256:…).
@@ -306,6 +306,25 @@ mode = "digest-only"
 
 [[image]]
 prefix = "ghcr.io/twin/gatus:"
+mode = "digest-only"
+
+# SigNoz, the OpenTelemetry backend on geekom2 (Darkflib/gitops quadlet/apps/signoz), and the
+# ClickHouse it stores into. Published unsigned on Docker Hub: no cosign signatures or
+# attestations for any of the four (checked 2026-12-05).
+[[image]]
+prefix = "docker.io/signoz/signoz:"
+mode = "digest-only"
+
+[[image]]
+prefix = "docker.io/signoz/signoz-otel-collector:"
+mode = "digest-only"
+
+[[image]]
+prefix = "docker.io/clickhouse/clickhouse-server:"
+mode = "digest-only"
+
+[[image]]
+prefix = "docker.io/clickhouse/clickhouse-keeper:"
 mode = "digest-only"
 
 # A throwaway test registry on a test box, signed with a local test key. Only a host holding
