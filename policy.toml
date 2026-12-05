@@ -4,7 +4,7 @@
 # Every change bumps the version, and is tagged once merged.
 
 [release]
-version = 5
+version = 6
 
 # Which images may run, and how each is verified. Longest matching prefix wins.
 # Every Image= in a unit must be pinned by digest (tag@sha256:… or repo@sha256:…).
@@ -306,6 +306,12 @@ mode = "digest-only"
 
 [[image]]
 prefix = "ghcr.io/twin/gatus:"
+mode = "digest-only"
+
+# Umami (cookieless web analytics, Darkflib/gitops apps/umami): upstream's release images aren't
+# signed (checked 2026-12-05: no cosign signature for 3.5.1; a handful of old .sig tags only).
+[[image]]
+prefix = "ghcr.io/umami-software/umami:"
 mode = "digest-only"
 
 # A throwaway test registry on a test box, signed with a local test key. Only a host holding
