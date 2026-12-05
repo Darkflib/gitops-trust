@@ -308,6 +308,12 @@ mode = "digest-only"
 prefix = "ghcr.io/twin/gatus:"
 mode = "digest-only"
 
+# Umami (cookieless web analytics, Darkflib/gitops apps/umami): upstream's release images aren't
+# signed (checked 2026-12-05: no cosign signature for 3.5.1; a handful of old .sig tags only).
+[[image]]
+prefix = "ghcr.io/umami-software/umami:"
+mode = "digest-only"
+
 # SigNoz, the OpenTelemetry backend on geekom2 (Darkflib/gitops quadlet/apps/signoz), and the
 # ClickHouse it stores into. Published unsigned on Docker Hub: no cosign signatures or
 # attestations for any of the four (checked 2026-12-05).
