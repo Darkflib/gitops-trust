@@ -4,7 +4,7 @@
 # Every change bumps the version, and is tagged once merged.
 
 [release]
-version = 8
+version = 9
 
 # Which images may run, and how each is verified. Longest matching prefix wins.
 # Every Image= in a unit must be pinned by digest (tag@sha256:… or repo@sha256:…).
@@ -332,6 +332,19 @@ mode = "digest-only"
 [[image]]
 prefix = "docker.io/clickhouse/clickhouse-keeper:"
 mode = "digest-only"
+
+# The ephemeral runners' own image: GitHub's runner image (below) plus libatomic1, which jobs
+# need and cannot install without root. Built from Darkflib/gitops images/gha-runner by its
+# gha-runner-image.yaml on main; a private repository, so the attestations are cosign's.
+[[image]]
+prefix = "ghcr.io/darkflib/gha-runner"
+mode = "keyless"
+identity = '^https://github\.com/Darkflib/gitops/\.github/workflows/gha-runner-image\.yaml@refs/heads/main$'
+
+[image.attest]
+provenance = "cosign"
+sbom = "cosign"
+source = "Darkflib/gitops"
 
 # GitHub Actions' own runner image, for the ephemeral runners on geekom3 (Darkflib/gitops
 # quadlet/apps/gha-runners). Not cosign-signed: actions/runner publishes a GitHub build
