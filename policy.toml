@@ -4,7 +4,7 @@
 # Every change bumps the version, and is tagged once merged.
 
 [release]
-version = 7
+version = 8
 
 # Which images may run, and how each is verified. Longest matching prefix wins.
 # Every Image= in a unit must be pinned by digest (tag@sha256:… or repo@sha256:…).
@@ -331,6 +331,15 @@ mode = "digest-only"
 
 [[image]]
 prefix = "docker.io/clickhouse/clickhouse-keeper:"
+mode = "digest-only"
+
+# GitHub Actions' own runner image, for the ephemeral runners on geekom3 (Darkflib/gitops
+# quadlet/apps/gha-runners). Not cosign-signed: actions/runner publishes a GitHub build
+# provenance attestation instead (an OCI referrer; checked 2026-12-07), which hosts don't read, so the
+# digest pin is the guarantee. Bump it with the runner releases: GitHub stops accepting
+# runners a few releases old.
+[[image]]
+prefix = "ghcr.io/actions/actions-runner:"
 mode = "digest-only"
 
 # A throwaway test registry on a test box, signed with a local test key. Only a host holding
