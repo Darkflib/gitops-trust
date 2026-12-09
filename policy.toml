@@ -4,7 +4,7 @@
 # Every change bumps the version, and is tagged once merged.
 
 [release]
-version = 9
+version = 10
 
 # Which images may run, and how each is verified. Longest matching prefix wins.
 # Every Image= in a unit must be pinned by digest (tag@sha256:… or repo@sha256:…).
@@ -227,6 +227,20 @@ source = "Darkflib/ghboard-hosted"
 prefix = "ghcr.io/darkflib/steward-scanner"
 mode = "keyless"
 identity = '^https://github\.com/Darkflib/ghboard-hosted/\.github/workflows/publish\.yml@refs/heads/main$'
+
+[image.attest]
+provenance = "cosign"
+sbom = "cosign"
+source = "Darkflib/ghboard-hosted"
+
+# steward: the merged dashboard and steward-core (Darkflib/ghboard-hosted docs/PLAN-platform.md),
+# run side by side with ghboard-hosted as gitops app "steward-next" until the cutover. Signed by the
+# same publish.yml, from main or from the rebuild branch (next-* tags), with the same attestations.
+# Drop steward-rebuild from the identity once it is merged.
+[[image]]
+prefix = "ghcr.io/darkflib/steward"
+mode = "keyless"
+identity = '^https://github\.com/Darkflib/ghboard-hosted/\.github/workflows/publish\.yml@refs/heads/(main|steward-rebuild)$'
 
 [image.attest]
 provenance = "cosign"
