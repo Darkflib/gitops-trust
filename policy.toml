@@ -4,7 +4,7 @@
 # Every change bumps the version, and is tagged once merged.
 
 [release]
-version = 12
+version = 13
 
 # Which images may run, and how each is verified. Longest matching prefix wins.
 # Every Image= in a unit must be pinned by digest (tag@sha256:… or repo@sha256:…).
@@ -180,7 +180,7 @@ source = "Darkflib/toys"
 # varjo: publish.yml publishes both images from main only, with cosign attestations (the
 # repository is private and user-owned, so GitHub's aren't available).
 [[image]]
-prefix = "ghcr.io/darkflib/varjo:"
+prefix = "ghcr.io/darkflib/varjo"
 mode = "keyless"
 identity = '^https://github\.com/Darkflib/varjo/\.github/workflows/publish\.yml@refs/heads/main$'
 
@@ -190,7 +190,7 @@ sbom = "cosign"
 source = "Darkflib/varjo"
 
 [[image]]
-prefix = "ghcr.io/darkflib/varjo-page:"
+prefix = "ghcr.io/darkflib/varjo-page"
 mode = "keyless"
 identity = '^https://github\.com/Darkflib/varjo/\.github/workflows/publish\.yml@refs/heads/main$'
 
