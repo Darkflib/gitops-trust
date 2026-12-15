@@ -4,7 +4,7 @@
 # Every change bumps the version, and is tagged once merged.
 
 [release]
-version = 11
+version = 12
 
 # Which images may run, and how each is verified. Longest matching prefix wins.
 # Every Image= in a unit must be pinned by digest (tag@sha256:… or repo@sha256:…).
@@ -177,6 +177,28 @@ provenance = "cosign"
 sbom = "cosign"
 source = "Darkflib/toys"
 
+# varjo: publish.yml publishes both images from main only, with cosign attestations (the
+# repository is private and user-owned, so GitHub's aren't available).
+[[image]]
+prefix = "ghcr.io/darkflib/varjo:"
+mode = "keyless"
+identity = '^https://github\.com/Darkflib/varjo/\.github/workflows/publish\.yml@refs/heads/main$'
+
+[image.attest]
+provenance = "cosign"
+sbom = "cosign"
+source = "Darkflib/varjo"
+
+[[image]]
+prefix = "ghcr.io/darkflib/varjo-page:"
+mode = "keyless"
+identity = '^https://github\.com/Darkflib/varjo/\.github/workflows/publish\.yml@refs/heads/main$'
+
+[image.attest]
+provenance = "cosign"
+sbom = "cosign"
+source = "Darkflib/varjo"
+
 [[image]]
 prefix = "ghcr.io/darkflib/wwff-auth"
 mode = "keyless"
@@ -306,6 +328,11 @@ mode = "digest-only"
 
 [[image]]
 prefix = "docker.io/library/caddy:"
+mode = "digest-only"
+
+# RabbitMQ (varjo's broker): Docker Hub's official image, published unsigned (checked 2026-12-15).
+[[image]]
+prefix = "docker.io/library/rabbitmq:"
 mode = "digest-only"
 
 [[image]]
