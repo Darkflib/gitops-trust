@@ -4,7 +4,7 @@
 # Every change bumps the version, and is tagged once merged.
 
 [release]
-version = 13
+version = 14
 
 # Which images may run, and how each is verified. Longest matching prefix wins.
 # Every Image= in a unit must be pinned by digest (tag@sha256:… or repo@sha256:…).
@@ -384,6 +384,20 @@ mode = "digest-only"
 prefix = "ghcr.io/darkflib/gha-runner"
 mode = "keyless"
 identity = '^https://github\.com/Darkflib/gitops/\.github/workflows/gha-runner-image\.yaml@refs/heads/main$'
+
+[image.attest]
+provenance = "cosign"
+sbom = "cosign"
+source = "Darkflib/gitops"
+
+# The VM-per-job runners' launcher (Darkflib/gitops quadlet/apps/gha-vm-runners on gmk-k8-1):
+# QEMU, which boots one microVM per CI job from an Ubuntu base disk it builds itself. Built from
+# Darkflib/gitops images/gha-vm by its gha-vm-image.yaml on main; a private repository, so the
+# attestations are cosign's.
+[[image]]
+prefix = "ghcr.io/darkflib/gha-vm"
+mode = "keyless"
+identity = '^https://github\.com/Darkflib/gitops/\.github/workflows/gha-vm-image\.yaml@refs/heads/main$'
 
 [image.attest]
 provenance = "cosign"
