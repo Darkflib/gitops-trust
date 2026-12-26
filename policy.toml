@@ -4,7 +4,7 @@
 # Every change bumps the version, and is tagged once merged.
 
 [release]
-version = 14
+version = 15
 
 # Which images may run, and how each is verified. Longest matching prefix wins.
 # Every Image= in a unit must be pinned by digest (tag@sha256:… or repo@sha256:…).
@@ -245,13 +245,10 @@ source = "Darkflib/ghboard-hosted"
 # steward-scanner: the guest image for steward's sandboxed scans (osv-scanner, gitleaks, zizmor).
 # Built from ghboard-hosted's sandbox/scanner/ by the same publish.yml, with the same attestations.
 # gitops pins it in an .image unit; a oneshot loads the verified image into msb on geekom1.
-# From main or the rebuild branch (next-* tags), as for ghcr.io/darkflib/steward below (v11):
-# steward-next's worker is the only one since the cutover, and its guest comes from that branch.
-# Drop steward-rebuild from the identity once it is merged.
 [[image]]
 prefix = "ghcr.io/darkflib/steward-scanner"
 mode = "keyless"
-identity = '^https://github\.com/Darkflib/ghboard-hosted/\.github/workflows/publish\.yml@refs/heads/(main|steward-rebuild)$'
+identity = '^https://github\.com/Darkflib/ghboard-hosted/\.github/workflows/publish\.yml@refs/heads/main$'
 
 [image.attest]
 provenance = "cosign"
@@ -260,12 +257,11 @@ source = "Darkflib/ghboard-hosted"
 
 # steward: the merged dashboard and steward-core (Darkflib/ghboard-hosted docs/PLAN-platform.md),
 # run side by side with ghboard-hosted as gitops app "steward-next" until the cutover. Signed by the
-# same publish.yml, from main or from the rebuild branch (next-* tags), with the same attestations.
-# Drop steward-rebuild from the identity once it is merged.
+# same publish.yml on main, with the same attestations.
 [[image]]
 prefix = "ghcr.io/darkflib/steward"
 mode = "keyless"
-identity = '^https://github\.com/Darkflib/ghboard-hosted/\.github/workflows/publish\.yml@refs/heads/(main|steward-rebuild)$'
+identity = '^https://github\.com/Darkflib/ghboard-hosted/\.github/workflows/publish\.yml@refs/heads/main$'
 
 [image.attest]
 provenance = "cosign"
