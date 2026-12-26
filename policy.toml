@@ -4,7 +4,7 @@
 # Every change bumps the version, and is tagged once merged.
 
 [release]
-version = 15
+version = 16
 
 # Which images may run, and how each is verified. Longest matching prefix wins.
 # Every Image= in a unit must be pinned by digest (tag@sha256:… or repo@sha256:…).
