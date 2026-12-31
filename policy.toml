@@ -4,7 +4,7 @@
 # Every change bumps the version, and is tagged once merged.
 
 [release]
-version = 16
+version = 17
 
 # Which images may run, and how each is verified. Longest matching prefix wins.
 # Every Image= in a unit must be pinned by digest (tag@sha256:… or repo@sha256:…).
@@ -146,6 +146,17 @@ identity = '^https://github\.com/Darkflib/mikepreston\.org/\.github/workflows/co
 provenance = "cosign"
 sbom = "cosign"
 source = "Darkflib/mikepreston.org"
+
+# neon-workflow: publish.yml publishes from main only.
+[[image]]
+prefix = "ghcr.io/darkflib/neon-workflow"
+mode = "keyless"
+identity = '^https://github\.com/Darkflib/neon-workflow/\.github/workflows/publish\.yml@refs/heads/main$'
+
+[image.attest]
+provenance = "cosign"
+sbom = "cosign"
+source = "Darkflib/neon-workflow"
 
 [[image]]
 prefix = "ghcr.io/darkflib/pixelyard"
